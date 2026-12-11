@@ -21,6 +21,29 @@ jobs:
             echo "PROJ_DIR=work" >> "$GITHUB_ENV"
           fi
 
+      - name: Google Maven yedegini ekle (429 cozumu)
+        run: |
+          cat > "$PROJ_DIR/settings.gradle.kts" << 'EOF'
+          pluginManagement {
+              repositories {
+                  google()
+                  maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2/") }
+                  gradlePluginPortal()
+                  mavenCentral()
+              }
+          }
+          dependencyResolutionManagement {
+              repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+              repositories {
+                  google()
+                  maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2/") }
+                  mavenCentral()
+              }
+          }
+          rootProject.name = "IRKumandaStudyo"
+          include(":app")
+          EOF
+
       - name: Java 17 kur
         uses: actions/setup-java@v4
         with:
